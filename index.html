@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинозал «Премьера» — Бронирование мест</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Единая шапка -->
+    <header class="app-header">
+        <h1>Кинозал «Премьера»</h1>
+        <p class="tagline">Учебное демо: бронирования сохраняются только в этом браузере</p>
+    </header>
+
+    <!-- Контейнер для контента -->
+    <main class="container">
+        <!-- Выбор сеанса -->
+        <section class="session-selector" aria-label="Выбор сеанса">
+            <h2>Выберите сеанс</h2>
+            <div class="session-buttons">
+                <button class="session-btn active" data-session="1">Сеанс 1 · 18:00</button>
+                <button class="session-btn" data-session="2">Сеанс 2 · 21:00</button>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <!-- Левая колонка: Схема зала -->
+            <div class="left-col">
+                <section class="map-section">
+                    <h2>Схема зала</h2>
+                    <div class="hall-wrapper">
+                        <svg id="hall-svg" viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Фон зала -->
+                            <rect width="1000" height="750" fill="#1c1c28" rx="8" />
+                            
+                            <!-- Экран -->
+                            <rect x="150" y="40" width="700" height="40" fill="#333" rx="4" />
+                            <text x="500" y="66" text-anchor="middle" fill="#888" font-size="14" font-family="Inter, sans-serif" letter-spacing="2">ЭКРАН</text>
+                            
+                            <!-- Сцена -->
+                            <rect x="100" y="90" width="800" height="20" fill="#2a2a35" rx="2" />
+
+                            <!-- Ряды мест будут добавлены через JS -->
+                            <g id="seats-group"></g>
+                        </svg>
+                        <div id="map-tooltip" class="map-tooltip"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Правая колонка: Карточка и Брони -->
+            <div class="right-col">
+                <!-- Информация о выбранных местах -->
+                <section class="details-section">
+                    <h2>Выбранные места</h2>
+                    <div id="details-placeholder" class="placeholder-msg">Выберите места на схеме</div>
+                    <div id="details-content" class="hidden">
+                        <p class="details-meta">
+                            Места: <b id="selected-seats-list"></b><br>
+                            Стоимость: <b id="total-price">0</b> ₽
+                        </p>
+                        <button id="btn-book" class="btn-primary">Забронировать</button>
+                    </div>
+                </section>
+
+                <!-- Мои брони -->
+                <section class="bookings-section">
+                    <div class="bookings-header">
+                        <h2>Мои билеты</h2>
+                        <button id="btn-clear-demo" class="btn-text" title="Сбросить все билеты">Сбросить бронь</button>
+                    </div>
+                    <div id="bookings-list" class="bookings-list"></div>
+                    <p id="bookings-empty" class="empty-msg">Пока нет билетов.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
